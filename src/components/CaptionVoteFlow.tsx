@@ -1891,6 +1891,16 @@ function StudyStartPage({ onStart, pending, hasStarted }: {
           <p className="text-sm leading-6 text-[var(--soft)]">
             You can pause at any time. We&apos;ll save your place so you can return later.
           </p>
+          <details className="rounded-2xl border border-[var(--panel-border)] bg-[var(--surface-muted)] px-4 py-3">
+            <summary className="cursor-pointer text-sm font-semibold text-[var(--foreground)] marker:text-[var(--accent-strong)]">
+              What happens when I move on?
+            </summary>
+            <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
+              Moving on does not record a dislike. Only a heart records that you
+              found a caption funny, so you can continue whenever you are unsure
+              or simply want to see the next caption.
+            </p>
+          </details>
           <button type="button" onClick={onStart} disabled={pending}
             className="mt-2 rounded-xl bg-[var(--accent)] px-5 py-3 text-base font-semibold text-[var(--accent-contrast)] disabled:cursor-wait disabled:opacity-60">
             {pending ? "Starting…" : hasStarted ? "Continue Study" : "Start Study"}

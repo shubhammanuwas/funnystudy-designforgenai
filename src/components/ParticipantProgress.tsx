@@ -16,6 +16,9 @@ const statusLabels: Record<ParticipantProgressStep["status"], string> = {
 
 export function ParticipantProgress({ steps }: { steps: readonly ParticipantProgressStep[] }) {
   const completedCount = steps.filter((step) => step.status === "complete").length;
+  const completionPercent = steps.length
+    ? Math.round((completedCount / steps.length) * 100)
+    : 0;
 
   return (
     <section
@@ -29,6 +32,19 @@ export function ParticipantProgress({ steps }: { steps: readonly ParticipantProg
         <p className="text-sm text-[var(--muted)]">
           {completedCount} of {steps.length} setup steps complete
         </p>
+      </div>
+      <div
+        aria-label={`Setup progress: ${completionPercent}% complete`}
+        aria-valuemax={100}
+        aria-valuemin={0}
+        aria-valuenow={completionPercent}
+        className="mt-4 h-2 overflow-hidden rounded-full bg-[var(--surface-muted)] ring-1 ring-[var(--panel-border)]"
+        role="progressbar"
+      >
+        <div
+          className="h-full rounded-full bg-[var(--accent-strong)] transition-[width] duration-500"
+          style={{ width: `${completionPercent}%` }}
+        />
       </div>
       <ol className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {steps.map((step) => (

@@ -2,40 +2,40 @@
 
 :root {
   color-scheme: dark;
-  --background: #050505;
-  --foreground: #fef3c7;
-  --muted: rgba(255, 248, 225, 0.75);
-  --soft: rgba(255, 245, 204, 0.6);
-  --accent: #fbbf24;
-  --accent-strong: #f59e0b;
-  --accent-contrast: #0f0c05;
+  --background: #0b1120;
+  --foreground: #f8fafc;
+  --muted: rgba(226, 232, 240, 0.78);
+  --soft: rgba(203, 213, 225, 0.66);
+  --accent: #fb923c;
+  --accent-strong: #f97316;
+  --accent-contrast: #1c1917;
   --page-background:
-    radial-gradient(circle at 20% 20%, rgba(252, 211, 77, 0.08), transparent 30%),
-    radial-gradient(circle at 80% 0%, rgba(250, 204, 21, 0.1), transparent 32%),
-    radial-gradient(circle at 50% 80%, rgba(234, 179, 8, 0.06), transparent 38%),
-    #050505;
+    radial-gradient(circle at 18% 18%, rgba(251, 146, 60, 0.14), transparent 30%),
+    radial-gradient(circle at 82% 0%, rgba(99, 102, 241, 0.18), transparent 32%),
+    radial-gradient(circle at 50% 82%, rgba(14, 165, 233, 0.08), transparent 38%),
+    #0b1120;
   --panel-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
-  --panel-border: rgba(253, 224, 71, 0.25);
+  --panel-border: rgba(148, 163, 184, 0.22);
   --panel-shadow: 0 25px 70px -35px rgba(0, 0, 0, 0.75);
   --card-surface: rgba(0, 0, 0, 0.6);
-  --card-border: rgba(253, 224, 71, 0.2);
+  --card-border: rgba(148, 163, 184, 0.18);
   --surface-muted: rgba(0, 0, 0, 0.35);
   --pill-bg: rgba(0, 0, 0, 0.7);
-  --pill-border: rgba(253, 224, 71, 0.12);
+  --pill-border: rgba(148, 163, 184, 0.14);
   --menu-surface: rgba(0, 0, 0, 0.9);
-  --menu-border: rgba(251, 191, 36, 0.25);
+  --menu-border: rgba(251, 146, 60, 0.28);
   --input-bg: rgba(0, 0, 0, 0.3);
-  --input-border: rgba(253, 224, 71, 0.2);
-  --input-ring: rgba(253, 224, 71, 0.65);
-  --overlay: rgba(5, 5, 5, 0.8);
+  --input-border: rgba(148, 163, 184, 0.24);
+  --input-ring: rgba(251, 146, 60, 0.68);
+  --overlay: rgba(11, 17, 32, 0.84);
   --vote-bar-from: rgba(0, 0, 0, 1);
   --vote-bar-via: rgba(0, 0, 0, 0.85);
-  --vote-panel-surface: rgba(12, 10, 8, 0.86);
+  --vote-panel-surface: rgba(15, 23, 42, 0.88);
   --vote-panel-shadow: 0 30px 90px -48px rgba(0, 0, 0, 0.92);
   --vote-button-shadow: 0 18px 50px -34px rgba(0, 0, 0, 0.95);
   --vote-button-text: #fefce8;
   --vote-down-bg: #0b0b0b;
-  --heart-idle: rgba(255, 247, 225, 0.92);
+  --heart-idle: rgba(241, 245, 249, 0.92);
   --heart-hover: #ffe4e6;
   --heart-active: #fda4af;
   --heart-shadow: rgba(244, 63, 94, 0.52);
@@ -51,17 +51,17 @@
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
-    --background: #f8fafc;
+    --background: #f7f8fc;
     --foreground: #0f172a;
-    --muted: #475569;
-    --soft: #6b7280;
-    --accent: #f59e0b;
-    --accent-strong: #eab308;
-    --accent-contrast: #0f172a;
+    --muted: #526074;
+    --soft: #718096;
+    --accent: #fb923c;
+    --accent-strong: #ea580c;
+    --accent-contrast: #fff7ed;
     --page-background:
-      radial-gradient(circle at 20% 20%, rgba(251, 191, 36, 0.14), transparent 32%),
-      radial-gradient(circle at 80% 0%, rgba(250, 204, 21, 0.18), transparent 32%),
-      linear-gradient(135deg, #f8fafc 0%, #fefce8 100%);
+      radial-gradient(circle at 18% 18%, rgba(251, 146, 60, 0.13), transparent 32%),
+      radial-gradient(circle at 86% 0%, rgba(129, 140, 248, 0.14), transparent 34%),
+      linear-gradient(135deg, #f7f8fc 0%, #fff7ed 100%);
     --panel-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.9));
     --panel-border: rgba(15, 23, 42, 0.08);
     --panel-shadow: 0 25px 70px -35px rgba(15, 23, 42, 0.35);
@@ -74,10 +74,10 @@
     --menu-border: rgba(15, 23, 42, 0.12);
     --input-bg: #ffffff;
     --input-border: rgba(148, 163, 184, 0.35);
-    --input-ring: rgba(234, 179, 8, 0.65);
-    --overlay: rgba(248, 250, 252, 0.85);
-    --vote-bar-from: rgba(248, 250, 252, 0.95);
-    --vote-bar-via: rgba(248, 250, 252, 0.9);
+    --input-ring: rgba(234, 88, 12, 0.55);
+    --overlay: rgba(247, 248, 252, 0.86);
+    --vote-bar-from: rgba(247, 248, 252, 0.95);
+    --vote-bar-via: rgba(247, 248, 252, 0.9);
     --vote-panel-surface: rgba(255, 255, 255, 0.94);
     --vote-panel-shadow: 0 24px 60px -34px rgba(15, 23, 42, 0.28);
     --vote-button-shadow: 0 16px 36px -24px rgba(15, 23, 42, 0.2);
@@ -95,17 +95,17 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --background: #f8fafc;
+  --background: #f7f8fc;
   --foreground: #0f172a;
-  --muted: #475569;
-  --soft: #6b7280;
-  --accent: #f59e0b;
-  --accent-strong: #eab308;
-  --accent-contrast: #0f172a;
+  --muted: #526074;
+  --soft: #718096;
+  --accent: #fb923c;
+  --accent-strong: #ea580c;
+  --accent-contrast: #fff7ed;
   --page-background:
-    radial-gradient(circle at 20% 20%, rgba(251, 191, 36, 0.14), transparent 32%),
-    radial-gradient(circle at 80% 0%, rgba(250, 204, 21, 0.18), transparent 32%),
-    linear-gradient(135deg, #f8fafc 0%, #fefce8 100%);
+    radial-gradient(circle at 18% 18%, rgba(251, 146, 60, 0.13), transparent 32%),
+    radial-gradient(circle at 86% 0%, rgba(129, 140, 248, 0.14), transparent 34%),
+    linear-gradient(135deg, #f7f8fc 0%, #fff7ed 100%);
   --panel-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.9));
   --panel-border: rgba(15, 23, 42, 0.08);
   --panel-shadow: 0 25px 70px -35px rgba(15, 23, 42, 0.35);
@@ -118,10 +118,10 @@
   --menu-border: rgba(15, 23, 42, 0.12);
   --input-bg: #ffffff;
   --input-border: rgba(148, 163, 184, 0.35);
-  --input-ring: rgba(234, 179, 8, 0.65);
-  --overlay: rgba(248, 250, 252, 0.85);
-  --vote-bar-from: rgba(248, 250, 252, 0.95);
-  --vote-bar-via: rgba(248, 250, 252, 0.9);
+  --input-ring: rgba(234, 88, 12, 0.55);
+  --overlay: rgba(247, 248, 252, 0.86);
+  --vote-bar-from: rgba(247, 248, 252, 0.95);
+  --vote-bar-via: rgba(247, 248, 252, 0.9);
   --vote-panel-surface: rgba(255, 255, 255, 0.94);
   --vote-panel-shadow: 0 24px 60px -34px rgba(15, 23, 42, 0.28);
   --vote-button-shadow: 0 16px 36px -24px rgba(15, 23, 42, 0.2);
@@ -138,40 +138,40 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #050505;
-  --foreground: #fef3c7;
-  --muted: rgba(255, 248, 225, 0.75);
-  --soft: rgba(255, 245, 204, 0.6);
-  --accent: #fbbf24;
-  --accent-strong: #f59e0b;
-  --accent-contrast: #0f0c05;
+  --background: #0b1120;
+  --foreground: #f8fafc;
+  --muted: rgba(226, 232, 240, 0.78);
+  --soft: rgba(203, 213, 225, 0.66);
+  --accent: #fb923c;
+  --accent-strong: #f97316;
+  --accent-contrast: #1c1917;
   --page-background:
-    radial-gradient(circle at 20% 20%, rgba(252, 211, 77, 0.08), transparent 30%),
-    radial-gradient(circle at 80% 0%, rgba(250, 204, 21, 0.1), transparent 32%),
-    radial-gradient(circle at 50% 80%, rgba(234, 179, 8, 0.06), transparent 38%),
-    #050505;
+    radial-gradient(circle at 18% 18%, rgba(251, 146, 60, 0.14), transparent 30%),
+    radial-gradient(circle at 82% 0%, rgba(99, 102, 241, 0.18), transparent 32%),
+    radial-gradient(circle at 50% 82%, rgba(14, 165, 233, 0.08), transparent 38%),
+    #0b1120;
   --panel-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
-  --panel-border: rgba(253, 224, 71, 0.25);
+  --panel-border: rgba(148, 163, 184, 0.22);
   --panel-shadow: 0 25px 70px -35px rgba(0, 0, 0, 0.75);
   --card-surface: rgba(0, 0, 0, 0.6);
-  --card-border: rgba(253, 224, 71, 0.2);
+  --card-border: rgba(148, 163, 184, 0.18);
   --surface-muted: rgba(0, 0, 0, 0.35);
   --pill-bg: rgba(0, 0, 0, 0.7);
-  --pill-border: rgba(253, 224, 71, 0.12);
+  --pill-border: rgba(148, 163, 184, 0.14);
   --menu-surface: rgba(0, 0, 0, 0.9);
-  --menu-border: rgba(251, 191, 36, 0.25);
+  --menu-border: rgba(251, 146, 60, 0.28);
   --input-bg: rgba(0, 0, 0, 0.3);
-  --input-border: rgba(253, 224, 71, 0.2);
-  --input-ring: rgba(253, 224, 71, 0.65);
-  --overlay: rgba(5, 5, 5, 0.8);
+  --input-border: rgba(148, 163, 184, 0.24);
+  --input-ring: rgba(251, 146, 60, 0.68);
+  --overlay: rgba(11, 17, 32, 0.84);
   --vote-bar-from: rgba(0, 0, 0, 1);
   --vote-bar-via: rgba(0, 0, 0, 0.85);
-  --vote-panel-surface: rgba(12, 10, 8, 0.86);
+  --vote-panel-surface: rgba(15, 23, 42, 0.88);
   --vote-panel-shadow: 0 30px 90px -48px rgba(0, 0, 0, 0.92);
   --vote-button-shadow: 0 18px 50px -34px rgba(0, 0, 0, 0.95);
   --vote-button-text: #fefce8;
   --vote-down-bg: #0b0b0b;
-  --heart-idle: rgba(255, 247, 225, 0.92);
+  --heart-idle: rgba(241, 245, 249, 0.92);
   --heart-hover: #ffe4e6;
   --heart-active: #fda4af;
   --heart-shadow: rgba(244, 63, 94, 0.52);
