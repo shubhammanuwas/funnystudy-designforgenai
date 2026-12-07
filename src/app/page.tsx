@@ -13,7 +13,12 @@ import { DEMOGRAPHIC_SKIPS_COOKIE, readDemographicSkips } from "@/lib/demographi
 import { buildNotificationPreferencesPath, buildParticipantProgressPath, fetchNotificationPreferences, NOTIFICATION_SKIPS_COOKIE, readNotificationSkips } from "@/lib/notification-preferences";
 import { fetchPublicActiveStudyIdentities, type StudyRow } from "@/lib/studies";
 import { createClient } from "@/lib/supabase/server";
-import { fetchStudyParticipations, isStudyCompleted, type StudyParticipation } from "@/lib/study-participation";
+import {
+  fetchAllStudyParticipations,
+  fetchStudyParticipations,
+  isStudyCompleted,
+  type StudyParticipation,
+} from "@/lib/study-participation";
 import { parseStudyProgress } from "@/lib/study-progress";
 import type { TablesUpdate } from "@/types/supabase";
 
@@ -142,12 +147,21 @@ export default async function Home({
     console.error("[Home] load active study identities failed", activeStudyIdentitiesError);
   }
 
-  const { participations, error: participationError } = await fetchStudyParticipations(
-    supabase, user.id, activeStudyIdentities.map((study) => study.id)
-  );
+  const [{ participations, error: participationError }, historyResult] =
+    await Promise.all([
+      fetchStudyParticipations(
+        supabase,
+        user.id,
+        activeStudyIdentities.map((study) => study.id)
+      ),
+      fetchAllStudyParticipations(supabase, user.id),
+    ]);
   const participationByStudy = new Map(participations.map((row) => [row.study_id, row]));
   if (participationError) {
     console.error("[Home] load study participation failed", participationError);
+  }
+  if (historyResult.error) {
+    console.error("[Home] load study history failed", historyResult.error);
   }
 
   return (
@@ -172,12 +186,19 @@ export default async function Home({
         ) : activeStudyIdentities.length === 0 ? (
           <section className="space-y-4">
             <div className="glass-panel rounded-2xl p-6 text-center sm:p-8">
-              <h1 className="text-2xl font-bold sm:text-3xl">No active studies</h1>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--soft)]">
+                You&apos;re all caught up
+              </p>
+              <h1 className="mt-2 text-2xl font-bold sm:text-3xl">No active studies</h1>
               <p className="mt-2 text-sm text-[var(--muted)]">
                 You can take or resume unfinished public studies, view results,
                 or browse captions.
               </p>
             </div>
+            <StudyHistorySummary
+              participations={historyResult.participations}
+              loadError={Boolean(historyResult.error)}
+            />
             <PastStudiesLink />
           </section>
         ) : (
@@ -396,6 +417,146 @@ async function updateProfileName(formData: FormData) {
   }
 
   redirect(next);
+}
+
+type HistoryStats = {
+  likedCount: number;
+  viewedCount: number;
+};
+
+function parseHistoryStats(value: unknown): HistoryStats | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const stats = value as Record<string, unknown>;
+  if (
+    !Number.isSafeInteger(stats.likedCount) ||
+    !Number.isSafeInteger(stats.viewedCount) ||
+    (stats.likedCount as number) < 0 ||
+    (stats.viewedCount as number) < 0 ||
+    (stats.likedCount as number) > (stats.viewedCount as number)
+  ) {
+    return null;
+  }
+  return {
+    likedCount: stats.likedCount as number,
+    viewedCount: stats.viewedCount as number,
+  };
+}
+
+function StudyHistorySummary({
+  participations,
+  loadError = false,
+}: {
+  participations: readonly StudyParticipation[];
+  loadError?: boolean;
+}) {
+  const entries = participations
+    .filter((participation) => isStudyCompleted(participation))
+    .map((participation) => ({
+      participation,
+      stats: parseHistoryStats(participation.completion_stats),
+    }))
+    .filter(
+      (
+        entry
+      ): entry is {
+        participation: StudyParticipation;
+        stats: HistoryStats;
+      } => Boolean(entry.stats)
+    )
+    .slice(0, 3);
+
+  return (
+    <section
+      aria-labelledby="study-history-title"
+      className="glass-panel rounded-2xl p-5 sm:p-6"
+    >
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--soft)]">
+            Your history
+          </p>
+          <h2 id="study-history-title" className="mt-1 text-xl font-bold sm:text-2xl">
+            Previous study insights
+          </h2>
+        </div>
+        <Link
+          href="/previous-studies"
+          className="text-sm font-semibold text-[var(--accent-strong)] underline decoration-[var(--accent)] underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-strong)]"
+        >
+          View all
+        </Link>
+      </div>
+      <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+        A quick look at the positive responses from your completed studies.
+      </p>
+
+      {loadError ? (
+        <p role="alert" className="mt-5 rounded-xl bg-[var(--error-bg)] px-4 py-3 text-sm text-[var(--error-text)]">
+          We couldn&apos;t load your previous study insights right now.
+        </p>
+      ) : entries.length ? (
+        <div className="mt-5 space-y-4">
+          {entries.map(({ participation, stats }) => {
+            const likedPercentage =
+              stats.viewedCount > 0
+                ? Math.round((stats.likedCount / stats.viewedCount) * 100)
+                : 0;
+            return (
+              <div
+                key={participation.study_id}
+                className="rounded-2xl border border-[var(--panel-border)] bg-[var(--surface-muted)] p-4"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="font-semibold">Study {participation.study_id}</p>
+                    <p className="mt-1 text-xs text-[var(--muted)]">
+                      {stats.likedCount} liked of {stats.viewedCount} viewed
+                    </p>
+                  </div>
+                  <p className="text-lg font-bold text-[var(--accent-strong)]">
+                    {likedPercentage}%
+                  </p>
+                </div>
+                <div
+                  aria-label={`Study ${participation.study_id}: ${likedPercentage}% of viewed captions liked`}
+                  aria-valuemax={100}
+                  aria-valuemin={0}
+                  aria-valuenow={likedPercentage}
+                  className="mt-3 h-3 overflow-hidden rounded-full bg-[var(--card-surface)] ring-1 ring-[var(--panel-border)]"
+                  role="progressbar"
+                >
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent-strong)]"
+                    style={{ width: `${likedPercentage}%` }}
+                  />
+                </div>
+                <p className="mt-2 text-xs text-[var(--soft)]">
+                  Completed {formatHistoryDate(participation.ended_at)}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="mt-5 rounded-2xl border border-dashed border-[var(--panel-border)] bg-[var(--surface-muted)] p-4 text-sm text-[var(--muted)]">
+          Complete a study to see your liked-caption percentage and viewed-caption
+          record here.
+        </div>
+      )}
+    </section>
+  );
+}
+
+function formatHistoryDate(value: string | null) {
+  if (!value) return "date unavailable";
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? "date unavailable"
+    : date.toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      });
 }
 
 function PastStudiesLink() {

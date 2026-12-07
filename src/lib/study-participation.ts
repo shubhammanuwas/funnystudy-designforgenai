@@ -22,3 +22,15 @@ export async function fetchStudyParticipations(
 
   return { participations: (data ?? []) as StudyParticipation[], error };
 }
+
+export async function fetchAllStudyParticipations(
+  supabase: SupabaseClient,
+  profileId: string
+) {
+  const { data, error } = await supabase
+    .from("study_participations")
+    .select("profile_id, study_id, started_at, ended_at, completion_stats, progress")
+    .eq("profile_id", profileId);
+
+  return { participations: (data ?? []) as StudyParticipation[], error };
+}

@@ -66,6 +66,7 @@ Purpose: Quick orientation for anyone editing the project. Keep this file curren
 - Keep this doc updated when adding routes, changing auth flow, or adjusting environment requirements.
 
 ## Change log
+- 2026-11-17: Added a compact Previous study insights panel to the participant home page. It uses each signed-in participant's immutable completion snapshot to show up to three completed studies with captions viewed, captions liked, liked-caption percentage, an accessible comparison bar, and completion date; missing or failed history data has an explicit state. (assistant)
 - 2026-11-10: Clarified on the study welcome page that participants may move on without voting when a caption is not funny or they are unsure. This documents the current optional-like behavior without changing vote data or the study schema; rationale for the historical removal of dislike remains to be confirmed with the PM/research team. (assistant)
 - 2026-11-10: Previous-study captions now let a participant add or remove their own heart responses, including liking captions they skipped, with server-side study, participation, and caption-mapping checks. Nonparticipants can browse without editing; saved completion-stat snapshots remain unchanged. (assistant)
 - 2026-11-06: Added a read-only archive for ended public studies, reachable from the participant home page. Archive captions are paginated and do not write votes or participation progress. (assistant)
