@@ -29,7 +29,7 @@ export default async function PreviousStudiesPage() {
   const { studies, error } = await fetchPublicPastStudyIdentities(supabase);
   if (error) {
     console.error("[PreviousStudiesPage] load previous studies failed", error);
-    throw new Error("Could not load previous studies");
+    return <PreviousStudiesErrorState email={user.email} />;
   }
   const { participations, error: participationError } = await fetchStudyParticipations(
     supabase,
@@ -38,7 +38,7 @@ export default async function PreviousStudiesPage() {
   );
   if (participationError) {
     console.error("[PreviousStudiesPage] load study progress failed", participationError);
-    throw new Error("Could not load study progress");
+    return <PreviousStudiesErrorState email={user.email} />;
   }
   const participationByStudyId = new Map(
     participations.map((participation) => [participation.study_id, participation])
@@ -96,6 +96,41 @@ export default async function PreviousStudiesPage() {
       <AccountMenu
         displayName={displayName}
         email={user.email}
+        signOutAction={signOut}
+      />
+    </div>
+  );
+}
+
+function PreviousStudiesErrorState({ email }: { email?: string }) {
+  return (
+    <div className="relative flex h-[100svh] min-h-[100svh] flex-col overflow-hidden px-4 pt-5 pb-24 text-[var(--foreground)] sm:px-6 sm:pt-8">
+      <main className="relative mx-auto flex min-h-0 w-full max-w-3xl flex-1 items-center justify-center">
+        <section
+          role="alert"
+          className="glass-panel w-full max-w-lg rounded-2xl p-6 text-center sm:p-8"
+        >
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--error-text)]">
+            Temporary loading problem
+          </p>
+          <h1 className="mt-2 text-2xl font-bold sm:text-3xl">
+            We couldn&apos;t load previous studies
+          </h1>
+          <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
+            The study history service did not respond. Please try again in a
+            moment.
+          </p>
+          <Link
+            href="/previous-studies"
+            className="mt-6 inline-flex min-h-11 items-center justify-center rounded-xl bg-[var(--accent)] px-5 py-2 text-sm font-semibold text-[var(--accent-contrast)] transition hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-strong)]"
+          >
+            Try again
+          </Link>
+        </section>
+      </main>
+      <AccountMenu
+        displayName={email ?? "your account"}
+        email={email}
         signOutAction={signOut}
       />
     </div>
